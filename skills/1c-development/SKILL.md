@@ -26,9 +26,19 @@ description: "Выполняет полный цикл разработки и �
 
 ## Маршрутизация
 
-Использовать канонические домены из `references/taxonomy.md`. Загружать только относящиеся к задаче правила `.cursor/rules` и references. При противоречии приоритет имеют `PROJECT.md`, безопасность данных, фактическая версия платформы и проверенное поведение.
+- BSL и транзакции: [bsl.md](references/bsl.md)
+- Запросы и СКД: [queries-skd.md](references/queries-skd.md)
+- Метаданные и расширения: [metadata-extensions.md](references/metadata-extensions.md)
+- Формы: [managed-forms.md](references/managed-forms.md)
+- БСП: [bsp.md](references/bsp.md)
+- Безопасность: [security.md](references/security.md)
+- Данные, проведение, фон и обмены: [data-runtime.md](references/data-runtime.md)
+- EPF/ERF и печать: [external-artifacts.md](references/external-artifacts.md)
+- CLI и базы: [build-db.md](references/build-db.md)
+- Тесты, ревью и диагностика: [quality.md](references/quality.md)
+
+Использовать канонические домены из [taxonomy.md](references/taxonomy.md). Загружать только относящиеся к задаче references. При противоречии приоритет имеют `PROJECT.md`, безопасность данных, фактическая версия платформы и проверенное поведение.
 
 ## Результат
 
 Сообщить изменённое поведение и файлы, выполненные проверки, непроверенные части, риски совместимости и точный ручной шаг, если требуется Конфигуратор или тестовая база.
-
