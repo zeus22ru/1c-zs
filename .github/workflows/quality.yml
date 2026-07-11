@@ -13,23 +13,27 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
-      - name: Prepare report directory
-        run: mkdir -p build/reports/bsl
+      - uses: actions/checkout@v5
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: "21"
+      - name: Download verified BSL Language Server
+        run: |
+          curl --fail --location --silent --show-error \
+            --output bsl-language-server.jar \
+            https://github.com/1c-syntax/bsl-language-server/releases/download/v0.29.0/bsl-language-server-0.29.0-exec.jar
+          echo "d6fa9ad638ba51855e260b88ad1f8ce4e602385845a4ee43600d148f779bcf0b  bsl-language-server.jar" | sha256sum --check
       - name: Analyze BSL
         run: >-
-          docker run --rm
-          -v "$PWD/src:/workspace/src:ro"
-          -v "$PWD/build/reports/bsl:/workspace/output"
-          -v "$PWD/.bsl-language-server.json:/workspace/.bsl-language-server.json:ro"
-          ghcr.io/1c-syntax/bsl-language-server:0.29.0
-          --configuration /workspace/.bsl-language-server.json
-          --analyze --srcDir /workspace/src --outputDir /workspace/output
+          java -Xmx4g -jar bsl-language-server.jar
+          --configuration .bsl-language-server.json
+          --analyze --srcDir src --outputDir build/reports/bsl
           --reporter json --reporter junit
       - name: Upload reports
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v5
         with:
           name: bsl-analysis
           path: build/reports/bsl
-
+          if-no-files-found: warn
