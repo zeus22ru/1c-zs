@@ -14,24 +14,35 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v5
+      - name: Detect BSL sources
+        id: sources
+        shell: bash
+        run: |
+          if find src -type f \( -name '*.bsl' -o -name '*.os' \) -print -quit | grep -q .; then
+            echo "found=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "found=false" >> "$GITHUB_OUTPUT"
+            echo "No BSL sources yet; static analysis is skipped for the empty template."
+          fi
       - uses: actions/setup-java@v5
+        if: steps.sources.outputs.found == 'true'
         with:
           distribution: temurin
           java-version: "21"
       - name: Download verified BSL Language Server
+        if: steps.sources.outputs.found == 'true'
         run: |
-          curl --fail --location --silent --show-error \
-            --output bsl-language-server.jar \
-            https://github.com/1c-syntax/bsl-language-server/releases/download/v0.29.0/bsl-language-server-0.29.0-exec.jar
+          curl --fail --location --silent --show-error --output bsl-language-server.jar https://github.com/1c-syntax/bsl-language-server/releases/download/v0.29.0/bsl-language-server-0.29.0-exec.jar
           echo "d6fa9ad638ba51855e260b88ad1f8ce4e602385845a4ee43600d148f779bcf0b  bsl-language-server.jar" | sha256sum --check
       - name: Analyze BSL
+        if: steps.sources.outputs.found == 'true'
         run: >-
           java -Xmx4g -jar bsl-language-server.jar
           --configuration .bsl-language-server.json
           --analyze --srcDir src --outputDir build/reports/bsl
           --reporter json --reporter junit
       - name: Upload reports
-        if: always()
+        if: always() && steps.sources.outputs.found == 'true'
         uses: actions/upload-artifact@v5
         with:
           name: bsl-analysis

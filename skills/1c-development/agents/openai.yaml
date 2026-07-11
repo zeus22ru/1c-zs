@@ -1,0 +1,4 @@
+interface:
+  display_name: "1C Development"
+  short_description: "Разработка и сопровождение решений 1С"
+  default_prompt: "Use $1c-development to implement and verify this 1C:Enterprise task."
