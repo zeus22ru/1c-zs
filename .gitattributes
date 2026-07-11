@@ -1,0 +1,9 @@
+* text=auto
+*.bsl text eol=crlf
+*.os text eol=crlf
+*.xml text eol=crlf
+*.md text eol=lf
+*.mdc text eol=lf
+*.yml text eol=lf
+*.json text eol=lf
+*.feature text eol=crlf

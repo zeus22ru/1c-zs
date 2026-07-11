@@ -1,0 +1,35 @@
+name: quality
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  bsl-analysis:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Prepare report directory
+        run: mkdir -p build/reports/bsl
+      - name: Analyze BSL
+        run: >-
+          docker run --rm
+          -v "$PWD/src:/workspace/src:ro"
+          -v "$PWD/build/reports/bsl:/workspace/output"
+          -v "$PWD/.bsl-language-server.json:/workspace/.bsl-language-server.json:ro"
+          ghcr.io/1c-syntax/bsl-language-server:0.29.0
+          --configuration /workspace/.bsl-language-server.json
+          --analyze --srcDir /workspace/src --outputDir /workspace/output
+          --reporter json --reporter junit
+      - name: Upload reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: bsl-analysis
+          path: build/reports/bsl
+
