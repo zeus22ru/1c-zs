@@ -7,9 +7,9 @@ description: "Выполняет полный цикл разработки и �
 
 ## Рабочий процесс
 
-1. Прочитать `PROJECT.md`; установить версию платформы, режим совместимости, БСП, каталоги и команды.
+1. Прочитать `PROJECT.md` и [project-context.md](references/project-context.md); установить версию платформы, режим совместимости, БСП, каталоги и команды.
 2. Найти реальные определения, вызовы, метаданные и тесты. Не придумывать API и объекты.
-3. Определить домены задачи по `references/taxonomy.md` и прочитать соответствующие правила проекта.
+3. Определить домены задачи по [taxonomy.md](references/taxonomy.md) и прочитать соответствующие references и правила `.cursor/rules`.
 4. Зафиксировать текущее и ожидаемое поведение, риски и доказательство результата.
 5. Выполнить минимальный связный diff без попутного рефакторинга.
 6. Запустить BSL Language Server, релевантные тесты и, для метаданных, загрузку в тестовую базу.
@@ -18,26 +18,35 @@ description: "Выполняет полный цикл разработки и �
 
 - Не работать с продуктивной базой без явного разрешения и плана отката.
 - Не редактировать сложный XML форм, СКД, ролей и внутренних ссылок вслепую; предпочитать Конфигуратор и повторную выгрузку.
-- Для типовой конфигурации предпочитать расширение.
+- Для типовой конфигурации предпочитать расширение; перехват — минимально достаточный (`&Перед`/`&После` раньше `&Вместо`).
 - Не выполнять запросы, записи, серверные переходы и внешние вызовы в цикле без доказанной необходимости.
 - Не повышать привилегии для обхода RLS; ограничивать и обосновывать каждое повышение.
 - Не заявлять о пройденной проверке, если инструмент не запускался.
-- Не копировать сторонние skills без проверки лицензии; сверяться с `references/sources.md`.
+- Не копировать сторонние skills без проверки лицензии; сверяться с [sources.md](references/sources.md).
 
 ## Маршрутизация
 
-- BSL и транзакции: [bsl.md](references/bsl.md)
-- Запросы и СКД: [queries-skd.md](references/queries-skd.md)
-- Метаданные и расширения: [metadata-extensions.md](references/metadata-extensions.md)
-- Формы: [managed-forms.md](references/managed-forms.md)
-- БСП: [bsp.md](references/bsp.md)
-- Безопасность: [security.md](references/security.md)
-- Данные, проведение, фон и обмены: [data-runtime.md](references/data-runtime.md)
-- EPF/ERF и печать: [external-artifacts.md](references/external-artifacts.md)
-- CLI и базы: [build-db.md](references/build-db.md)
-- Тесты, ревью и диагностика: [quality.md](references/quality.md)
+Загружать только references, относящиеся к задаче.
 
-Использовать канонические домены из [taxonomy.md](references/taxonomy.md). Загружать только относящиеся к задаче references. При противоречии приоритет имеют `PROJECT.md`, безопасность данных, фактическая версия платформы и проверенное поведение.
+| Домен | Reference |
+|---|---|
+| Контекст проекта | [project-context.md](references/project-context.md) |
+| BSL и транзакции | [bsl.md](references/bsl.md) |
+| Запросы и СКД | [queries-skd.md](references/queries-skd.md) |
+| Метаданные и расширения | [metadata-extensions.md](references/metadata-extensions.md) |
+| Формы | [managed-forms.md](references/managed-forms.md) |
+| БСП | [bsp.md](references/bsp.md) |
+| Безопасность | [security.md](references/security.md) |
+| Данные, проведение, фон и обмены | [data-runtime.md](references/data-runtime.md) |
+| EPF/ERF и печать | [external-artifacts.md](references/external-artifacts.md) |
+| CLI и базы | [build-db.md](references/build-db.md) |
+| Тесты, ревью и диагностика | [quality.md](references/quality.md) |
+| Документация платформы | [platform-docs.md](references/platform-docs.md) |
+| MCP / живая ИБ | [mcp-live-db.md](references/mcp-live-db.md) |
+| Git, CI, поставка | [lifecycle.md](references/lifecycle.md) |
+| Таксономия и дедуп | [taxonomy.md](references/taxonomy.md) |
+
+При противоречии приоритет: `PROJECT.md` → безопасность данных → фактическая версия платформы/БСП → проверенное поведение тестовой ИБ → references.
 
 ## Результат
 
